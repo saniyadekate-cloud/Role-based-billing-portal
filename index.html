@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Role-Based SaaS Billing Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">PulseFlow Billing</p>
+          <h1>Billing portal</h1>
+          <p class="muted">Role-aware controls for finance, admins, and customer teams.</p>
+        </div>
+
+        <div class="sidebar-card">
+          <p class="label">Current role</p>
+          <div id="roleBadge" class="role-pill">Finance Lead</div>
+          <p class="muted" id="roleSummary">Review invoices, payments, and usage across the account.</p>
+        </div>
+
+        <div class="nav-group">
+          <a href="#overview" class="nav-item active">Overview</a>
+          <a href="#billing" class="nav-item">Billing</a>
+          <a href="#customers" class="nav-item">Customers</a>
+          <a href="#access" class="nav-item">Access</a>
+          <a href="#alerts" class="nav-item">Alerts</a>
+        </div>
+
+        <div class="sidebar-card compact">
+          <p class="label">Quick actions</p>
+          <button class="ghost-btn" id="toggleSidebarHint">Focus mode</button>
+          <button class="primary-btn" id="simulatePayment">Simulate payment</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Workspace</p>
+            <h2>Revenue intelligence dashboard</h2>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="role-switcher">
+              <span>Role view</span>
+              <select id="roleSelect">
+                <option value="finance">Finance Lead</option>
+                <option value="admin">Admin</option>
+                <option value="support">Support</option>
+                <option value="customer">Customer Success</option>
+              </select>
+            </label>
+            <button class="secondary-btn" id="refreshData">Refresh demo data</button>
+          </div>
+        </header>
+
+        <section id="overview" class="hero-panel">
+          <div>
+            <p class="eyebrow">Monthly recurring revenue</p>
+            <h3 id="revenueAmount">$84,240</h3>
+            <p class="muted">Optimized by <span id="segmentLabel">enterprise customers</span> with 12% improvement in retention.</p>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span>Active plans</span>
+              <strong id="activePlans">18</strong>
+            </div>
+            <div>
+              <span>Pending invoices</span>
+              <strong id="pendingInvoices">4</strong>
+            </div>
+            <div>
+              <span>Collections rate</span>
+              <strong id="collectionRate">98.4%</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="cards-grid">
+          <article class="metric-card">
+            <p class="label">Net revenue</p>
+            <h4 id="netRevenue">$73,960</h4>
+            <p class="trend positive" id="netTrend">▲ 8.1% vs last month</p>
+          </article>
+          <article class="metric-card">
+            <p class="label">Chargebacks</p>
+            <h4 id="chargebacks">2</h4>
+            <p class="trend neutral" id="chargebackTrend">No action required</p>
+          </article>
+          <article class="metric-card">
+            <p class="label">Average ARR</p>
+            <h4 id="averageArr">$4.6K</h4>
+            <p class="trend positive" id="arrTrend">▲ 5.2% growth</p>
+          </article>
+          <article class="metric-card">
+            <p class="label">Usage overage</p>
+            <h4 id="overage">$1,180</h4>
+            <p class="trend warning" id="overageTrend">Watch the 3 largest accounts</p>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel" id="billing">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Billing</p>
+                <h3>Invoice activity</h3>
+              </div>
+              <span class="tag" id="billingTag">Auto-pay enabled</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Due</th>
+                    <th>Status</th>
+                    <th>Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="invoiceTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="panel" id="customers">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Customers</p>
+                <h3>Plan mix</h3>
+              </div>
+              <span class="tag" id="planTag">Enterprise</span>
+            </div>
+
+            <div class="donut-shell">
+              <div class="donut-chart">
+                <div>
+                  <strong id="donutCenter">48%</strong>
+                  <span>Enterprise</span>
+                </div>
+              </div>
+              <ul class="legend" id="planLegend"></ul>
+            </div>
+          </article>
+
+          <article class="panel" id="access">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Access</p>
+                <h3>Permission matrix</h3>
+              </div>
+              <span class="tag" id="accessTag">Full access</span>
+            </div>
+
+            <div class="permission-list" id="permissionList"></div>
+          </article>
+
+          <article class="panel" id="alerts">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Alerts</p>
+                <h3>Operational notes</h3>
+              </div>
+              <span class="tag" id="alertTag">High signal</span>
+            </div>
+
+            <ul class="alert-list" id="alertList"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
